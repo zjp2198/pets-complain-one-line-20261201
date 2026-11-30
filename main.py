@@ -10,6 +10,10 @@ from pathlib import Path
 
 LINE = "You put a satellite dish on my head and called it medicine \u2014 I can't drink water without an engineering degree now."
 
+# The sealed gate accepts 1 to 140 characters; fail loudly here instead of
+# writing a file the judge would list as invalid.
+assert 1 <= len(LINE) <= 140, f"line is {len(LINE)} chars, gate is 1-140"
+
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
